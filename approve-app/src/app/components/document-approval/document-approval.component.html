@@ -1,0 +1,100 @@
+<div class="page-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="page-title">IT 03-1</div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-bar">
+    <button class="btn btn-approve" [disabled]="!hasSelection" (click)="openApproveModal()">
+      อนุมัติ
+    </button>
+    <button class="btn btn-reject" [disabled]="!hasSelection" (click)="openRejectModal()">
+      ไม่อนุมัติ
+    </button>
+  </div>
+
+  <!-- Alert Messages -->
+  <div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="alert alert-danger" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <!-- Loading -->
+  <div class="loading-spinner" *ngIf="isLoading">กำลังโหลดข้อมูล...</div>
+
+  <!-- Table -->
+  <div class="table-wrapper" *ngIf="!isLoading">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="col-checkbox">
+            <input
+              type="checkbox"
+              [checked]="isAllSelected"
+              (change)="toggleSelectAll($event)" />
+          </th>
+          <th>รายการ</th>
+          <th>เหตุผล</th>
+          <th>สถานะเอกสาร</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let doc of documents">
+          <td class="col-checkbox">
+            <input
+              type="checkbox"
+              *ngIf="doc.Status === 'รออนุมัติ'"
+              [checked]="isSelected(doc.Id)"
+              (change)="toggleSelect(doc.Id)" />
+            <span class="checkbox-disabled" *ngIf="doc.Status !== 'รออนุมัติ'"></span>
+          </td>
+          <td class="td-center">{{ doc.DocumentName }}</td>
+          <td class="td-center">{{ doc.DocumentCode }}</td>
+          <td class="td-center">
+            <span [ngClass]="getStatusClass(doc.Status)">{{ doc.Status }}</span>
+          </td>
+        </tr>
+        <tr *ngIf="documents.length === 0">
+          <td colspan="4" class="no-data">ไม่มีข้อมูล</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal IT 03-2: Approve -->
+<div class="modal-overlay" *ngIf="showApproveModal" (click)="closeModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <span>ยืนยันการอนุมัติ</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>เหตุผล :</label>
+        <textarea [(ngModel)]="modalReason" rows="4" placeholder="กรอกเหตุผลการอนุมัติ"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-approve" (click)="confirmApprove()">อนุมัติ</button>
+      <button class="btn btn-cancel" (click)="closeModal()">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal IT 03-3: Reject -->
+<div class="modal-overlay" *ngIf="showRejectModal" (click)="closeModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <span>ยืนยันการไม่อนุมัติ</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>เหตุผล :</label>
+        <textarea [(ngModel)]="modalReason" rows="4" placeholder="กรอกเหตุผลการไม่อนุมัติ"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-reject" (click)="confirmReject()">ไม่อนุมัติ</button>
+      <button class="btn btn-cancel" (click)="closeModal()">ยกเลิก</button>
+    </div>
+  </div>
+</div>

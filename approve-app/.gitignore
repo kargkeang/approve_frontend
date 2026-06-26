@@ -1,0 +1,51 @@
+# --- Angular & Node.js ---
+# โฟลเดอร์และไฟล์ที่ Angular CLI สร้างขึ้น
+node_modules/
+dist/
+dist-ssr/
+.angular/
+.sass-cache/
+out-tsc/
+tmp/
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# --- .NET (C#) & SQL Server ---
+# โฟลเดอร์ที่ Visual Studio และ MSBuild สร้างขึ้น
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+.idea/
+
+# ไฟล์ระบบของ .NET
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.dbmdl
+*.jfm
+*.cache
+
+# ไฟล์ที่อาจมีข้อมูล Sensitive ของ SQL Server หรือ Connection String
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+# แนะนำให้ใช้ appsettings.example.json แทนในการ commit
+
+# --- Environment Variables ---
+.env
+.env.local
+.env.*.local
+
+# --- OS Specific ---
+.DS_Store
+Thumbs.db
